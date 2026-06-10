@@ -1,0 +1,102 @@
+====================================================================
+  SMART MOBILITY — DATA QUALITY PROFILE REPORT
+====================================================================
+  Generated  : 2026-05-26 20:37:17
+  Input rows : 80,000
+  Clean rows : 73,384  (91.7%)
+  Dirty rows : 6,616  (8.3%)
+--------------------------------------------------------------------
+
+  ROWS BY SOURCE DATASET
+--------------------------------------------------------------------
+  nyc_yellow_taxi                  31,911  ███████████
+  metro_interstate_i94             20,149  ███████
+  uber_movement                    19,875  ███████
+  unisys_weather                    8,065  ███
+
+  MISSING VALUE RATES
+--------------------------------------------------------------------
+  trip_id                          0  (  0.0%)  ✓
+  datetime                         0  (  0.0%)  ✓
+  route                            0  (  0.0%)  ✓
+  origin_zone                      0  (  0.0%)  ✓
+  dest_zone                        0  (  0.0%)  ✓
+  travel_time_sec              1,262  (  1.6%)   
+  distance_km                  1,247  (  1.6%)   
+  traffic_volume                   0  (  0.0%)  ✓
+  avg_speed_kmh                1,171  (  1.5%)   
+  temperature_c                1,220  (  1.5%)   
+  weather                          0  (  0.0%)  ✓
+  precipitation_mm                 0  (  0.0%)  ✓
+  source_dataset                   0  (  0.0%)  ✓
+
+  NUMERIC COLUMN STATISTICS
+--------------------------------------------------------------------
+  Column                        Min       Mean     Median        Max        Std
+  ------------------------------------------------------------------
+  travel_time_sec              30.0     1714.5     1442.0    20369.0     1415.5
+  distance_km                   0.4       24.2       24.3       48.0       13.8
+  traffic_volume            -9428.0     2179.3     1536.0     9886.0     2116.4
+  avg_speed_kmh                 6.3       60.4       59.4      114.3       21.8
+  temperature_c               -25.0       12.0       12.0       42.0       11.9
+  precipitation_mm              0.0        7.0        0.0       55.0       13.7
+
+  TOP 15 ROUTES BY RECORD COUNT
+--------------------------------------------------------------------
+  Uber_Zone_E_to_F                           5,172  ████████████████████
+  Belt_Parkway_East                          5,110  ███████████████████
+  FDR_Drive_South                            5,086  ███████████████████
+  Cross_Bronx_Expressway                     5,083  ███████████████████
+  Uber_Zone_C_to_D                           5,063  ███████████████████
+  FDR_Drive_North                            5,059  ███████████████████
+  I94_Minneapolis_Downtown                   5,055  ███████████████████
+  Lincoln_Tunnel_Approach                    5,039  ███████████████████
+  Manhattan_Midtown_Uptown                   5,007  ███████████████████
+  Holland_Tunnel_Approach                    4,976  ███████████████████
+  I94_Maplewood_Oakdale                      4,974  ███████████████████
+  Uber_Zone_A_to_B                           4,942  ███████████████████
+  I94_StPaul_Airport                         4,909  ██████████████████
+  Belt_Parkway_West                          4,868  ██████████████████
+  Long_Island_Expressway                     4,845  ██████████████████
+
+  WEATHER CONDITION BREAKDOWN
+--------------------------------------------------------------------
+  Clear                  28,044  ( 35.1%)  ███████
+  Cloudy                 20,025  ( 25.0%)  █████
+  Rain                   11,936  ( 14.9%)  ██
+  Snow                    6,377  (  8.0%)  █
+  Fog                     5,609  (  7.0%)  █
+  Thunderstorm            3,224  (  4.0%)  
+  Mist                    3,153  (  3.9%)  
+  Drizzle                 1,632  (  2.0%)  
+
+  DATA ISSUE SUMMARY
+--------------------------------------------------------------------
+  bad_datetime                          1,204 rows (  1.5%)       
+       Row     59: T00000060 | INVALID_5922 | issues=['bad_datetime']
+       Row     69: T00000070 | INVALID_6655 | issues=['bad_datetime']
+       Row     71: T00000072 | INVALID_9230 | issues=['bad_datetime']
+  missing_avg_speed_kmh                 1,171 rows (  1.5%)       
+       Row    155: T00000156 | 2024-12-21 12:00:51 | issues=['missing:avg_speed_kmh']
+       Row    212: T00000213 | 2023-10-08 15:28:18 | issues=['missing:avg_speed_kmh']
+       Row    245: T00000246 | 2023-01-14 09:24:50 | issues=['missing:avg_speed_kmh', 'range:traffic_volume=-4502.0']
+  missing_distance_km                   1,247 rows (  1.6%)       
+       Row     30: T00000031 | 2024-06-03 16:23:01 | issues=['missing:distance_km']
+       Row    136: T00000137 | 2023-11-19 21:38:33 | issues=['missing:distance_km']
+       Row    209: T00000210 | 2024-03-23 19:27:01 | issues=['missing:distance_km']
+  missing_temperature_c                 1,220 rows (  1.5%)       
+       Row     36: T00000037 | 2023-10-07 12:16:17 | issues=['missing:temperature_c']
+       Row     56: T00000057 | 2023-11-16 05:24:06 | issues=['missing:temperature_c']
+       Row     82: T00000083 | 2023-07-28 17:09:32 | issues=['missing:temperature_c']
+  missing_travel_time_sec               1,262 rows (  1.6%)       
+       Row     65: T00000066 | 2024-07-26 06:46:22 | issues=['missing:travel_time_sec']
+       Row    247: T00000248 | 2024-10-12 11:10:26 | issues=['missing:travel_time_sec']
+       Row    258: T00000259 | 2024-12-28 07:00:42 | issues=['missing:travel_time_sec']
+  range_traffic_volume                    636 rows (  0.8%)       
+       Row     40: T00000041 | 2024-01-29 10:44:50 | issues=['range:traffic_volume=-1532.0']
+       Row    114: T00000115 | 2023-07-10 23:53:28 | issues=['range:traffic_volume=-715.0']
+       Row    124: T00000125 | 2024-03-08 13:27:32 | issues=['range:traffic_volume=-2667.0']
+
+====================================================================
+  END OF REPORT
+====================================================================

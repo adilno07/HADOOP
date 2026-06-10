@@ -1,0 +1,91 @@
+
+[1m╔══════════════════════════════════════════════════════════════╗[0m
+[1m║  Smart Mobility v2 — 5-Job MapReduce Pipeline                ║[0m
+[1m║  Start: 2026-05-26 19:48:56                             ║[0m
+[1m╚══════════════════════════════════════════════════════════════╝[0m
+
+[1m[0] HDFS setup[0m
+=== Configuration de l'espace HDFS ===
+Création de l'arborescence HDFS...
+
+Structure HDFS créée :
+Found 6 items
+drwxr-xr-x   - root supergroup          0 2026-05-26 19:49 /transport/aggregated
+drwxr-xr-x   - root supergroup          0 2026-05-26 19:49 /transport/anomalies
+drwxr-xr-x   - root supergroup          0 2026-05-26 19:49 /transport/clean
+drwxr-xr-x   - root supergroup          0 2026-05-26 19:49 /transport/ranking
+drwxr-xr-x   - root supergroup          0 2026-05-26 19:49 /transport/raw
+drwxr-xr-x   - root supergroup          0 2026-05-26 19:49 /transport/scored
+
+=== Génération du dataset transport ===
+=== Génération du dataset transport (80,000 lignes) ===
+
+  10,000 / 80,000 lignes générées...
+  20,000 / 80,000 lignes générées...
+  30,000 / 80,000 lignes générées...
+  40,000 / 80,000 lignes générées...
+  50,000 / 80,000 lignes générées...
+  60,000 / 80,000 lignes générées...
+  70,000 / 80,000 lignes générées...
+  80,000 / 80,000 lignes générées...
+
+[OK] Dataset généré : /opt/data/transport_raw.csv
+     Lignes     : 80,000
+     Taille     : 10.5 MB
+     Sources    : nyc_yellow_taxi, metro_interstate_i94, uber_movement, unisys_weather
+
+=== Chargement dans HDFS Raw Zone ===
+
+Vérification Raw Zone :
+Found 1 items
+-rw-r--r--   1 root supergroup   10524801 2026-05-26 19:49 /transport/raw/transport_raw.csv
+10.0 M  10.0 M  /transport/raw
+
+=== HDFS prêt. ===
+[0;36m  -->  Raw rows: 80000[0m
+
+[1m[0;36m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[1m  JOB 1 — Nettoyage[0m
+[0;36m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;36m  -->  Input  : /transport/raw[0m
+[0;36m  -->  Output : /transport/clean[0m
+packageJobJar: [/tmp/hadoop-unjar2726902876233339408/] [] /tmp/streamjob11239616218200499074.jar tmpDir=null
+2026-05-26 19:49:28,905 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+2026-05-26 19:49:29,076 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+2026-05-26 19:49:29,358 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1779824890132_0001
+2026-05-26 19:49:30,241 INFO mapred.FileInputFormat: Total input files to process : 1
+2026-05-26 19:49:30,804 INFO mapreduce.JobSubmitter: number of splits:2
+2026-05-26 19:49:31,105 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1779824890132_0001
+2026-05-26 19:49:31,106 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-05-26 19:49:31,328 INFO conf.Configuration: resource-types.xml not found
+2026-05-26 19:49:31,329 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-05-26 19:49:31,842 INFO impl.YarnClientImpl: Submitted application application_1779824890132_0001
+2026-05-26 19:49:31,908 INFO mapreduce.Job: The url to track the job: http://localhost:8088/proxy/application_1779824890132_0001/
+2026-05-26 19:49:31,911 INFO mapreduce.Job: Running job: job_1779824890132_0001
+2026-05-26 19:49:41,149 INFO mapreduce.Job: Job job_1779824890132_0001 running in uber mode : false
+2026-05-26 19:49:41,154 INFO mapreduce.Job:  map 0% reduce 0%
+[0;32m  [OK] Job 1 done in 1158s[0m
+[0;36m  -->  Sample output:[0m
+  ...
+[0;36m  -->  Cleaning: 0 valid | 80000 rejected (100.0%)[0m
+
+[1m[0;36m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[1m  JOB 2 — Agregation[0m
+[0;36m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;36m  -->  Input  : /transport/clean[0m
+[0;36m  -->  Output : /transport/aggregated[0m
+packageJobJar: [/tmp/hadoop-unjar16139145962335906670/] [] /tmp/streamjob15999401942280188425.jar tmpDir=null
+2026-05-26 20:08:53,760 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+2026-05-26 20:08:53,899 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at localhost/127.0.0.1:8032
+2026-05-26 20:08:54,138 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1779824890132_0002
+2026-05-26 20:08:55,033 INFO mapred.FileInputFormat: Total input files to process : 0
+2026-05-26 20:08:55,149 INFO mapreduce.JobSubmitter: number of splits:0
+2026-05-26 20:08:55,402 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1779824890132_0002
+2026-05-26 20:08:55,403 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-05-26 20:08:55,572 INFO conf.Configuration: resource-types.xml not found
+2026-05-26 20:08:55,572 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-05-26 20:08:55,621 INFO impl.YarnClientImpl: Submitted application application_1779824890132_0002
+2026-05-26 20:08:55,661 INFO mapreduce.Job: The url to track the job: http://localhost:8088/proxy/application_1779824890132_0002/
+2026-05-26 20:08:55,662 INFO mapreduce.Job: Running job: job_1779824890132_0002
+[0;32m  [OK] Job 2 done in 38s[0m
+[0;36m  -->  Sample output:[0m

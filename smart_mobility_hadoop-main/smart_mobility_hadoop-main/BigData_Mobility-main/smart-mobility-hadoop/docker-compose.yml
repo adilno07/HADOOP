@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  hadoop:
+    build: .
+    container_name: smart-mobility-hadoop
+    hostname: localhost
+    ports:
+      - "9870:9870"    # HDFS NameNode Web UI
+      - "8088:8088"    # YARN ResourceManager Web UI
+      - "8042:8042"    # NodeManager Web UI
+      - "19888:19888"  # Job History Server
+    volumes:
+      - hadoop_namenode:/opt/hadoop/data/namenode
+      - hadoop_datanode:/opt/hadoop/data/datanode
+      - ./results:/opt/results   # Output accessible on host
+    stdin_open: true
+    tty: true
+    # To auto-run the full pipeline on start, change to:
+    # command: pipeline
+
+volumes:
+  hadoop_namenode:
+  hadoop_datanode:

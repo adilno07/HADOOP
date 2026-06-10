@@ -1,0 +1,54 @@
+============================================================================================	
+                 SMART MOBILITY — CLASSEMENT FINAL DES ZONES CONGESTIONNEES                 	
+============================================================================================	
+#    ROUTE                                  H   JOUR        SCORE RISQUE     ALERTE    MEAN     Z  DEVIATION	
+--------------------------------------------------------------------------------------------	
+#1   BELT_PARKWAY_EAST                     H09  Mardi        95.4 CRITIQUE   [!!] OUI   32.6  4.38    +193.0%	
+#2   LINCOLN_TUNNEL_APPROACH               H07  Jeudi        94.3 CRITIQUE   [!!] OUI   32.3  4.33    +191.6%	
+#3   BELT_PARKWAY_WEST                     H19  Dimanche     93.3 CRITIQUE   [!!] OUI   32.4  4.19    +188.3%	
+#4   UBER_ZONE_E_TO_F                      H17  Jeudi        91.5 CRITIQUE   [!!] OUI   32.3  4.15    +183.3%	
+#5   BELT_PARKWAY_WEST                     H19  Mardi        89.2 CRITIQUE   [!!] OUI   32.4  3.90    +175.5%	
+#6   BELT_PARKWAY_WEST                     H16  Lundi        88.6 CRITIQUE   [!!] OUI   32.4  3.86    +173.8%	
+#7   BROOKLYN_QUEENS_EXPRESSWAY            H16  Jeudi        88.6 CRITIQUE   [!!] OUI   32.4  3.85    +173.5%	
+#8   UBER_ZONE_C_TO_D                      H18  Mardi        88.5 CRITIQUE   [!!] OUI   32.4  3.89    +172.8%	
+#9   FDR_DRIVE_SOUTH                       H18  Mardi        88.4 CRITIQUE   [!!] OUI   32.3  3.89    +173.4%	
+#10  LONG_ISLAND_EXPRESSWAY                H16  Dimanche     88.0 CRITIQUE   [!!] OUI   32.5  3.96    +170.7%	
+#11  I94_MINNEAPOLIS_DOWNTOWN              H07  Mercredi     87.7 CRITIQUE   [!!] OUI   32.6  3.78    +168.9%	
+#12  UBER_ZONE_E_TO_F                      H16  Mardi        87.3 CRITIQUE   [!!] OUI   32.3  3.85    +170.1%	
+#13  UBER_ZONE_A_TO_B                      H08  Dimanche     87.2 CRITIQUE   [!!] OUI   32.7  3.83    +166.6%	
+#14  LONG_ISLAND_EXPRESSWAY                H07  Samedi       87.0 CRITIQUE   [!!] OUI   32.5  3.89    +167.7%	
+#15  MANHATTAN_MIDTOWN_UPTOWN              H18  Mercredi     86.9 CRITIQUE   [!!] OUI   32.0  3.84    +171.6%	
+#16  UBER_ZONE_A_TO_B                      H19  Dimanche     86.8 CRITIQUE   [!!] OUI   32.7  3.80    +165.4%	
+#17  I94_MAPLEWOOD_OAKDALE                 H18  Mercredi     86.3 CRITIQUE   [!!] OUI   32.2  3.80    +168.4%	
+#18  MANHATTAN_MIDTOWN_UPTOWN              H07  Lundi        86.1 CRITIQUE   [!!] OUI   32.0  3.78    +169.3%	
+#19  MANHATTAN_MIDTOWN_UPTOWN              H16  Samedi       85.6 CRITIQUE   [!!] OUI   32.0  3.75    +167.7%	
+#20  UBER_ZONE_E_TO_F                      H09  Samedi       85.6 CRITIQUE   [!!] OUI   32.3  3.73    +164.9%	
+============================================================================================	
+	
+  Breakdown (TOP 20):	
+    CRITIQUE     : 20 slots	
+  Alertes actives : 20	
+	
+--- CSV_START ---	
+rang,route,heure,jour,mois,score,risque,alerte,mean,std,z_score,deviation,p90	
+1,BELT_PARKWAY_EAST,H09,Mardi,M04,95.43,CRITIQUE,OUI,32.57,14.35,4.38,+193.0%,52.16	
+2,LINCOLN_TUNNEL_APPROACH,H07,Jeudi,M07,94.29,CRITIQUE,OUI,32.34,14.32,4.33,+191.6%,52.87	
+3,BELT_PARKWAY_WEST,H19,Dimanche,M04,93.33,CRITIQUE,OUI,32.37,14.56,4.19,+188.3%,53.41	
+4,UBER_ZONE_E_TO_F,H17,Jeudi,M01,91.55,CRITIQUE,OUI,32.32,14.29,4.15,+183.3%,52.94	
+5,BELT_PARKWAY_WEST,H19,Mardi,M05,89.19,CRITIQUE,OUI,32.37,14.56,3.90,+175.5%,53.41	
+6,BELT_PARKWAY_WEST,H16,Lundi,M12,88.64,CRITIQUE,OUI,32.37,14.56,3.86,+173.8%,53.41	
+7,BROOKLYN_QUEENS_EXPRESSWAY,H16,Jeudi,M05,88.57,CRITIQUE,OUI,32.39,14.59,3.85,+173.5%,52.77	
+8,UBER_ZONE_C_TO_D,H18,Mardi,M09,88.46,CRITIQUE,OUI,32.43,14.42,3.89,+172.8%,53.49	
+9,FDR_DRIVE_SOUTH,H18,Mardi,M10,88.40,CRITIQUE,OUI,32.33,14.40,3.89,+173.4%,53.50	
+10,LONG_ISLAND_EXPRESSWAY,H16,Dimanche,M10,87.95,CRITIQUE,OUI,32.49,13.99,3.96,+170.7%,52.48	
+11,I94_MINNEAPOLIS_DOWNTOWN,H07,Mercredi,M02,87.66,CRITIQUE,OUI,32.60,14.57,3.78,+168.9%,53.15	
+12,UBER_ZONE_E_TO_F,H16,Mardi,M12,87.29,CRITIQUE,OUI,32.32,14.29,3.85,+170.1%,52.94	
+13,UBER_ZONE_A_TO_B,H08,Dimanche,M06,87.20,CRITIQUE,OUI,32.71,14.23,3.83,+166.6%,52.41	
+14,LONG_ISLAND_EXPRESSWAY,H07,Samedi,M12,86.96,CRITIQUE,OUI,32.49,13.99,3.89,+167.7%,52.48	
+15,MANHATTAN_MIDTOWN_UPTOWN,H18,Mercredi,M04,86.89,CRITIQUE,OUI,31.99,14.31,3.84,+171.6%,51.97	
+16,UBER_ZONE_A_TO_B,H19,Dimanche,M07,86.81,CRITIQUE,OUI,32.71,14.23,3.80,+165.4%,52.41	
+17,I94_MAPLEWOOD_OAKDALE,H18,Mercredi,M11,86.31,CRITIQUE,OUI,32.16,14.26,3.80,+168.4%,52.10	
+18,MANHATTAN_MIDTOWN_UPTOWN,H07,Lundi,M10,86.14,CRITIQUE,OUI,31.99,14.31,3.78,+169.3%,51.97	
+19,MANHATTAN_MIDTOWN_UPTOWN,H16,Samedi,M02,85.64,CRITIQUE,OUI,31.99,14.31,3.75,+167.7%,51.97	
+20,UBER_ZONE_E_TO_F,H09,Samedi,M04,85.59,CRITIQUE,OUI,32.32,14.29,3.73,+164.9%,52.94	
+--- CSV_END ---	

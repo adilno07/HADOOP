@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration>
+
+  <!-- Use local mode by default for Docker Desktop compatibility.
+       Change to "yarn" if you have 6+ GB RAM allocated to Docker. -->
+  <property>
+    <name>mapreduce.framework.name</name>
+    <value>local</value>
+  </property>
+
+  <!-- Local mode thread counts -->
+  <property>
+    <name>mapreduce.local.map.tasks.maximum</name>
+    <value>4</value>
+  </property>
+  <property>
+    <name>mapreduce.local.reduce.tasks.maximum</name>
+    <value>2</value>
+  </property>
+
+  <!-- Keep these for when you switch back to yarn mode -->
+  <property>
+    <name>mapreduce.application.classpath</name>
+    <value>$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/*:$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/lib/*</value>
+  </property>
+  <property>
+    <name>yarn.app.mapreduce.am.env</name>
+    <value>HADOOP_MAPRED_HOME=/opt/hadoop</value>
+  </property>
+  <property>
+    <name>mapreduce.map.env</name>
+    <value>HADOOP_MAPRED_HOME=/opt/hadoop</value>
+  </property>
+  <property>
+    <name>mapreduce.reduce.env</name>
+    <value>HADOOP_MAPRED_HOME=/opt/hadoop</value>
+  </property>
+
+  <!-- Reduced memory footprint for Docker Desktop -->
+  <property>
+    <name>mapreduce.map.memory.mb</name>
+    <value>256</value>
+  </property>
+  <property>
+    <name>mapreduce.reduce.memory.mb</name>
+    <value>256</value>
+  </property>
+  <property>
+    <name>mapreduce.map.java.opts</name>
+    <value>-Xmx200m</value>
+  </property>
+  <property>
+    <name>mapreduce.reduce.java.opts</name>
+    <value>-Xmx200m</value>
+  </property>
+
+  <!-- Uber mode: run small jobs inside the AppMaster JVM (no extra containers) -->
+  <property>
+    <name>mapreduce.job.ubertask.enable</name>
+    <value>true</value>
+  </property>
+  <property>
+    <name>mapreduce.job.ubertask.maxmaps</name>
+    <value>9</value>
+  </property>
+  <property>
+    <name>mapreduce.job.ubertask.maxreduces</name>
+    <value>1</value>
+  </property>
+
+</configuration>
